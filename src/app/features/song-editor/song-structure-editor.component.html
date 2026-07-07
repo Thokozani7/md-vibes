@@ -1,0 +1,85 @@
+<div class="sections">
+  @for (sec of sections(); track sec.id) {
+    <div class="card" [style.border-left-color]="sec.color">
+      <div class="card__head">
+        <select class="card__type" [style.color]="sec.color" (change)="onType(sec.id, $any($event.target).value)">
+          @for (t of types; track t) {
+            <option [value]="t" [selected]="t === sec.type">{{ t }}</option>
+          }
+        </select>
+        <input class="card__label" [value]="sec.label" (input)="onLabel(sec.id, $any($event.target).value)" />
+        <button type="button" class="icon-btn" (click)="moveUp(sec.si)">↑</button>
+        <button type="button" class="icon-btn" (click)="moveDown(sec.si)">↓</button>
+        <button type="button" class="icon-btn icon-btn--danger" (click)="remove(sec.id)">✕</button>
+      </div>
+
+      <div class="card__body">
+        <div class="chips">
+          @for (ch of sec.chips; track $index) {
+            <div class="chip">
+              <span class="chip__big">{{ ch.big }}</span>
+              <span class="chip__small">{{ ch.small }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="field-row">
+          <span class="field-row__label">Numbers</span>
+          <input
+            class="field-row__input"
+            [value]="sec.progText"
+            (input)="onProg(sec.id, $any($event.target).value)"
+            placeholder="e.g. 1 4 1 5 6"
+          />
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <span class="control__label">Repeat</span>
+            <select [value]="sec.repeatVal" (change)="onRepeat(sec.id, $any($event.target).value)">
+              <option value="0">none</option>
+              <option value="2">×2</option>
+              <option value="3">×3</option>
+              <option value="4">×4</option>
+            </select>
+          </div>
+          <div class="control">
+            <span class="control__label">Feel / bars</span>
+            <input class="control__input control__input--wide" [value]="sec.bars" (input)="onBars(sec.id, $any($event.target).value)" placeholder="4–8 bars" />
+          </div>
+          <div class="control">
+            <span class="control__label">Key change</span>
+            <select (change)="onSecKey(sec.id, $any($event.target).value)">
+              <option value="" [selected]="sec.secKeyVal === ''">none</option>
+              @for (k of keys; track k) {
+                <option [value]="k" [selected]="k === sec.secKeyVal">{{ k }}</option>
+              }
+            </select>
+          </div>
+          <div class="control">
+            <span class="control__label">Transition →</span>
+            <input class="control__input" [value]="sec.transText" (input)="onTrans(sec.id, $any($event.target).value)" placeholder="2m7 5" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="field-row__label field-row__label--nowrap">Cue note</span>
+          <input
+            class="field-row__input"
+            [value]="sec.note"
+            (input)="onNote(sec.id, $any($event.target).value)"
+            placeholder="Dynamics / arrangement cue…"
+          />
+        </div>
+
+        <textarea
+          class="lyrics-input"
+          [value]="sec.lyrics"
+          (input)="onLyrics(sec.id, $any($event.target).value)"
+          [rows]="sec.rows"
+          placeholder="Lyrics for this section (leave blank for instrumental)…"
+        ></textarea>
+      </div>
+    </div>
+  }
+</div>

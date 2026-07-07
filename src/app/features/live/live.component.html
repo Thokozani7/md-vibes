@@ -1,0 +1,119 @@
+<div class="live-root">
+  <div class="topbar">
+    <button type="button" class="exit" (click)="exit()">✕ Exit</button>
+    <div class="titles">
+      <span class="titles__set">{{ setName() }}</span>
+      <span class="titles__pos">Song {{ pos() }} of {{ total() }}</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="notation-toggle">
+      <button type="button" [class.notation-toggle__btn--active]="notation() === 'nashville'" class="notation-toggle__btn" (click)="toNashville()">1·4·5</button>
+      <button type="button" [class.notation-toggle__btn--active]="notation() === 'chords'" class="notation-toggle__btn" (click)="toChords()">Chords</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="rail cad-scroll">
+      <div class="rail__label">Set order — reorder with ▲▼</div>
+      @for (nv of nav(); track $index) {
+        <div class="rail-row" [class.rail-row--active]="nv.active">
+          <button type="button" class="rail-row__main" (click)="goTo($index)">
+            <span class="rail-row__n">{{ nv.n }}</span>
+            <span class="rail-row__title">{{ nv.title }}</span>
+            <span class="rail-row__key">{{ nv.key }}</span>
+          </button>
+          <div class="rail-row__moves">
+            <button type="button" (click)="moveUp($index)">▲</button>
+            <button type="button" (click)="moveDown($index)">▼</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="stage cad-scroll">
+      @for (c of curList(); track li()) {
+        <div class="song">
+          <div class="song__head">
+            <span class="song__n">{{ c.n }}</span>
+            <div class="song__titles">
+              <span class="song__title">{{ c.title }}</span>
+              <span class="song__artist">{{ c.artist }}</span>
+            </div>
+            <div class="song__tempo">
+              <span class="pulse-dot" [style.animation-duration]="c.beatDur"></span>
+              <span class="song__bpm">{{ c.tempo }} bpm</span>
+            </div>
+            <div class="song__key">
+              <span class="song__key-big">{{ c.keyLabel }}</span>
+              <span class="song__key-label">key</span>
+            </div>
+          </div>
+
+          <div class="sections">
+            @for (sec of c.sections; track $index) {
+              <div class="section">
+                <span class="section__badge" [style.background]="sec.colorSoft" [style.color]="sec.color">
+                  <span class="section__dot" [style.background]="sec.color"></span>{{ sec.label }}
+                </span>
+                <div class="section__body">
+                  @if (sec.hasMod) {
+                    <div class="mod-badge">
+                      <span class="mod-badge__label">▲ Key change</span>
+                      <span class="mod-badge__key">{{ sec.modKey }}</span>
+                    </div>
+                  }
+                  <div class="chips">
+                    @for (ch of sec.chips; track $index) {
+                      <div class="chip">
+                        <span class="chip__big">{{ ch.big }}</span>
+                        <span class="chip__small">{{ ch.small }}</span>
+                      </div>
+                    }
+                  </div>
+                  @if (sec.hasLyrics) {
+                    <div class="lyrics">
+                      @for (ln of sec.lyrics; track $index) {
+                        <div>{{ ln.text }}</div>
+                      }
+                    </div>
+                  }
+                  @if (sec.instrumental) {
+                    <div class="meta-instrumental">{{ sec.meta }}</div>
+                  }
+                  <div class="tags">
+                    @if (sec.hasRepeat) {
+                      <span class="repeat-badge">↻ {{ sec.repeat }}</span>
+                    }
+                    @if (sec.hasNote) {
+                      <span class="note">▸ {{ sec.note }}</span>
+                    }
+                  </div>
+                  @if (sec.hasTrans) {
+                    <div class="trans">
+                      <span class="trans__label">→ Transition</span>
+                      <div class="trans__chips">
+                        @for (tc of sec.transChips; track $index) {
+                          <span class="trans__chip">{{ tc.big }}</span>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="footer">
+    <button type="button" class="prev" [disabled]="prevDisabled()" (click)="prev()">‹ Prev song</button>
+    <div class="upnext">
+      <span class="upnext__label">Up next</span>
+      <span class="upnext__title">{{ nextLabel() }}</span>
+      <span class="upnext__sub">{{ nextSub() }}</span>
+    </div>
+    <button type="button" class="next" [disabled]="nextDisabled()" (click)="next()">Next song ›</button>
+  </div>
+</div>

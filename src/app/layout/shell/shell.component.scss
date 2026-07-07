@@ -1,0 +1,143 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(239, 233, 221, .86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(33, 28, 23, .10);
+}
+
+.topbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  flex: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--cad-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 19px;
+  box-shadow: 0 2px 8px var(--cad-accent-glow);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand__name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.brand__church {
+  font-size: 11px;
+  color: var(--cad-muted);
+  font-weight: 500;
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: rgba(33, 28, 23, .05);
+  border-radius: 11px;
+  padding: 3px;
+  margin-left: 8px;
+}
+
+.tabs__btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--cad-muted);
+  text-decoration: none;
+  display: inline-block;
+
+  &--active {
+    background: #fff;
+    color: var(--cad-text);
+    box-shadow: 0 1px 3px rgba(33, 28, 23, .10);
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.notation-toggle {
+  display: flex;
+  background: rgba(33, 28, 23, .05);
+  border-radius: 11px;
+  padding: 3px;
+}
+
+.notation-toggle__btn {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  color: var(--cad-muted);
+
+  &--active {
+    background: #fff;
+    color: var(--cad-text);
+    box-shadow: 0 1px 3px rgba(33, 28, 23, .10);
+  }
+}
+
+.go-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141019;
+  color: #F4ECDD;
+  border: none;
+  border-radius: 11px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.go-live__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cad-accent);
+  display: inline-block;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px 24px 80px;
+}

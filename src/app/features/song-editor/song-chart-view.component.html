@@ -1,0 +1,54 @@
+<div class="chart">
+  @for (sec of chart(); track $index) {
+    <div class="section">
+      <div class="section__head">
+        <span class="section__label" [style.color]="sec.color">{{ sec.label }}</span>
+        <span class="section__rule"></span>
+        <div class="section__chips">
+          @for (ch of sec.chips; track $index) {
+            <span class="chip"><span class="chip__big">{{ ch.big }}</span><span class="chip__small">{{ ch.small }}</span></span>
+          }
+        </div>
+      </div>
+
+      @if (sec.hasMod) {
+        <div class="mod-badge">
+          <span class="mod-badge__label">▲ Key change</span>
+          <span class="mod-badge__key">{{ sec.modKey }}</span>
+        </div>
+      }
+
+      @if (sec.hasMeta) {
+        <div class="meta">{{ sec.metaLabel }}</div>
+      }
+
+      @if (sec.hasLyrics) {
+        <div class="lyrics">
+          @for (ln of sec.lyricsLines; track $index) {
+            <div>{{ ln.text }}</div>
+          }
+        </div>
+      }
+
+      <div class="tags">
+        @if (sec.hasRepeat) {
+          <span class="repeat-badge">↻ {{ sec.repeatLabel }}</span>
+        }
+        @if (sec.hasNote) {
+          <span class="note">▸ {{ sec.note }}</span>
+        }
+      </div>
+
+      @if (sec.hasTrans) {
+        <div class="trans">
+          <span class="trans__label">→ Transition into next</span>
+          <div class="trans__chips">
+            @for (tc of sec.transChips; track $index) {
+              <span class="trans__chip">{{ tc.big }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,69 @@
+<a routerLink="/sets" class="back">‹ Setlists</a>
+
+@if (set(); as s) {
+  <div class="header">
+    <div class="header__titles">
+      <input class="header__name" [value]="s.name" (input)="onName($any($event.target).value)" />
+      <div class="header__meta">
+        <select (change)="onType($any($event.target).value)">
+          @for (t of types; track t) {
+            <option [value]="t" [selected]="t === s.type">{{ t }}</option>
+          }
+        </select>
+        <input class="header__date" [value]="s.date" (input)="onDate($any($event.target).value)" />
+      </div>
+    </div>
+    <button type="button" class="go-live" (click)="goLive()">
+      <span class="go-live__dot"></span>Go Live
+    </button>
+  </div>
+
+  <div class="layout">
+    <div class="items-col">
+      <div class="items-col__label">Set order · {{ count() }} songs · {{ mins() }} min</div>
+      <div class="items">
+        @for (it of items(); track $index) {
+          <div class="item">
+            <span class="item__n">{{ it.n }}</span>
+            <div class="item__text">
+              <div class="item__title">{{ it.title }}</div>
+              <div class="item__sub">{{ it.artist }} · {{ it.tempo }} bpm</div>
+            </div>
+            <div class="item__key">
+              <select (change)="onItemKey($index, $any($event.target).value)">
+                @for (k of keys; track k) {
+                  <option [value]="k" [selected]="k === it.key">{{ k }}</option>
+                }
+              </select>
+              <span class="item__orig">{{ it.orig }}</span>
+            </div>
+            <div class="item__moves">
+              <button type="button" (click)="moveUp($index)">↑</button>
+              <button type="button" (click)="moveDown($index)">↓</button>
+            </div>
+            <button type="button" class="item__remove" (click)="remove($index)">✕</button>
+          </div>
+        }
+        @if (items().length === 0) {
+          <div class="empty">Add songs from the library on the right →</div>
+        }
+      </div>
+    </div>
+
+    <div class="library-col">
+      <div class="library-col__label">Add from library</div>
+      <div class="library-list cad-scroll">
+        @for (song of library(); track song.id) {
+          <button type="button" class="library-item" (click)="addFromLibrary(song.id, song.key)">
+            <div class="library-item__text">
+              <div class="library-item__title">{{ song.title }}</div>
+              <div class="library-item__artist">{{ song.artist }}</div>
+            </div>
+            <span class="library-item__key">{{ song.key }}</span>
+            <span class="library-item__plus">+</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

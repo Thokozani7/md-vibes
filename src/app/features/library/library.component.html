@@ -1,0 +1,58 @@
+<div class="head">
+  <div class="head__text">
+    <h1>Song library</h1>
+    <p>{{ libCount() }} songs · reusable structures across every set</p>
+  </div>
+  <div class="head__actions">
+    <button type="button" class="btn btn--plain" (click)="newBlank()">+ Blank song</button>
+    <button type="button" class="btn btn--accent" (click)="aiOpen.set(true)">✨ Build from lyrics</button>
+  </div>
+</div>
+
+<div class="search">
+  <span class="search__icon">⌕</span>
+  <input
+    class="search__input"
+    [value]="query()"
+    (input)="query.set($any($event.target).value)"
+    placeholder="Search songs or artists…"
+  />
+</div>
+
+<div class="grid">
+  @for (song of cards(); track song.id) {
+    <div class="card" (click)="openSong(song.id)">
+      <div class="card__top">
+        <div class="card__title-wrap">
+          <div class="card__title">{{ song.title }}</div>
+          <div class="card__artist">{{ song.artist }}</div>
+        </div>
+        <div class="card__key">
+          <span class="card__key-big">{{ song.keyLabel }}</span>
+          <span class="card__key-label">key</span>
+        </div>
+      </div>
+      <div class="card__dots">
+        @for (d of song.secDots; track $index) {
+          <span class="dot">
+            <span class="dot__swatch" [style.background]="d.color"></span>{{ d.label }}
+          </span>
+        }
+      </div>
+      <div class="card__footer">
+        <span>{{ song.tempo }} bpm</span>
+        <span>{{ song.secCount }} sections</span>
+        <span class="card__spacer"></span>
+        <span class="card__open">Open →</span>
+      </div>
+    </div>
+  }
+</div>
+
+@if (cards().length === 0) {
+  <div class="empty">No songs match "{{ query() }}".</div>
+}
+
+@if (aiOpen()) {
+  <app-ai-generate-modal (closed)="aiOpen.set(false)" (saved)="onSaved($event)" />
+}

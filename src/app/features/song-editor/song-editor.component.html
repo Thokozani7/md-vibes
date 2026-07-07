@@ -1,0 +1,45 @@
+<a routerLink="/library" class="back">‹ Library</a>
+
+@if (song(); as s) {
+  <div class="header">
+    <div class="header__titles">
+      <input class="header__title" [value]="s.title" (input)="onTitle($any($event.target).value)" />
+      <input class="header__artist" [value]="s.artist" (input)="onArtist($any($event.target).value)" />
+    </div>
+    <div class="header__controls">
+      <div class="field">
+        <label>Key</label>
+        <select (change)="onKey($any($event.target).value)">
+          @for (k of keys; track k) {
+            <option [value]="k" [selected]="k === s.key">{{ k }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label>Tempo</label>
+        <div class="tempo-box">
+          <input [value]="s.tempo" (input)="onTempo($any($event.target).value)" />
+          <span>bpm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-toggle">
+    <div class="tabs">
+      <button type="button" [class.tabs__btn--active]="songView() === 'chart'" class="tabs__btn" (click)="songView.set('chart')">Chart</button>
+      <button type="button" [class.tabs__btn--active]="songView() === 'edit'" class="tabs__btn" (click)="songView.set('edit')">Edit structure</button>
+    </div>
+    <span class="reading-in">Reading in <b>{{ notationWord() }}</b></span>
+    <span class="spacer"></span>
+    @if (songView() === 'edit') {
+      <button type="button" class="add-section" (click)="addSection()">+ Add section</button>
+    }
+  </div>
+
+  @if (songView() === 'chart') {
+    <app-song-chart-view [song]="s" />
+  } @else {
+    <app-song-structure-editor [song]="s" />
+  }
+}

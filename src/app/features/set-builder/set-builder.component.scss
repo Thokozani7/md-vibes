@@ -1,0 +1,264 @@
+.back {
+  background: none;
+  border: none;
+  color: var(--cad-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 14px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.header {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.header__titles {
+  flex: 1;
+  min-width: 240px;
+}
+
+.header__name {
+  width: 100%;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  border: none;
+  background: none;
+  outline: none;
+  color: var(--cad-text);
+  border-bottom: 2px solid transparent;
+
+  &:focus {
+    border-bottom: 2px solid var(--cad-accent);
+  }
+}
+
+.header__meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+
+  select,
+  input {
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(33, 28, 23, .14);
+    border-radius: 9px;
+    padding: 7px 11px;
+    background: #fff;
+    outline: none;
+    color: #5C554C;
+  }
+
+  select {
+    cursor: pointer;
+  }
+}
+
+.go-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #141019;
+  color: #F4ECDD;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.go-live__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cad-accent);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.items-col__label,
+.library-col__label {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cad-muted-2);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(33, 28, 23, .09);
+  border-radius: 13px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px rgba(33, 28, 23, .04);
+}
+
+.item__n {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cad-muted-3);
+  width: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.item__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.item__sub {
+  font-size: 12px;
+  color: var(--cad-muted-2);
+}
+
+.item__key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  select {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cad-accent);
+    border: 1px solid rgba(33, 28, 23, .14);
+    border-radius: 9px;
+    padding: 5px 7px;
+    background: #fff;
+    outline: none;
+    cursor: pointer;
+  }
+}
+
+.item__orig {
+  font-size: 9px;
+  color: var(--cad-muted-3);
+}
+
+.item__moves {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  button {
+    background: rgba(33, 28, 23, .05);
+    border: none;
+    width: 26px;
+    height: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--cad-muted);
+    font-size: 11px;
+  }
+}
+
+.item__remove {
+  background: rgba(180, 85, 47, .08);
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #B4552F;
+}
+
+.empty {
+  text-align: center;
+  padding: 34px;
+  color: var(--cad-muted-3);
+  font-size: 14px;
+  background: #fff;
+  border: 1px dashed rgba(33, 28, 23, .14);
+  border-radius: 13px;
+}
+
+.library-col {
+  background: #fff;
+  border: 1px solid rgba(33, 28, 23, .09);
+  border-radius: 15px;
+  padding: 15px;
+  position: sticky;
+  top: 78px;
+}
+
+.library-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.library-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(33, 28, 23, .03);
+  border: 1px solid rgba(33, 28, 23, .06);
+  border-radius: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    background: var(--cad-accent-soft);
+  }
+}
+
+.library-item__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-item__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cad-text);
+}
+
+.library-item__artist {
+  font-size: 11.5px;
+  color: var(--cad-muted-2);
+}
+
+.library-item__key {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cad-accent);
+}
+
+.library-item__plus {
+  color: var(--cad-accent);
+  font-size: 16px;
+  font-weight: 700;
+}

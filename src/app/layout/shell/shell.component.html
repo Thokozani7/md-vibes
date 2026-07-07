@@ -1,0 +1,41 @@
+<div class="topbar">
+  <div class="topbar__inner">
+    <a routerLink="/library" class="brand">
+      <span class="brand__mark">♪</span>
+      <span class="brand__text">
+        <span class="brand__name">Cadence</span>
+        <span class="brand__church">{{ store.churchName }}</span>
+      </span>
+    </a>
+
+    <div class="tabs">
+      <a routerLink="/library" class="tabs__btn" [class.tabs__btn--active]="songsTabActive()">Songs</a>
+      <a routerLink="/sets" class="tabs__btn" [class.tabs__btn--active]="setsTabActive()">Setlists</a>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="notation-toggle">
+      <button
+        type="button"
+        class="notation-toggle__btn"
+        [class.notation-toggle__btn--active]="store.notation() === 'nashville'"
+        (click)="store.toggleNotation('nashville')"
+      >1·4·5</button>
+      <button
+        type="button"
+        class="notation-toggle__btn"
+        [class.notation-toggle__btn--active]="store.notation() === 'chords'"
+        (click)="store.toggleNotation('chords')"
+      >Chords</button>
+    </div>
+
+    <button type="button" class="go-live" (click)="goLive()">
+      <span class="go-live__dot"></span>Go Live
+    </button>
+  </div>
+</div>
+
+<div class="page">
+  <router-outlet />
+</div>

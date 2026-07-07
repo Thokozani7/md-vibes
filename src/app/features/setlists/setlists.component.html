@@ -1,0 +1,38 @@
+<div class="head">
+  <div class="head__text">
+    <h1>Setlists</h1>
+    <p>Services, gigs & concerts — each with its own keys and order</p>
+  </div>
+  <button type="button" class="new-btn" (click)="newSet()">+ New setlist</button>
+</div>
+
+<div class="grid">
+  @for (set of cards(); track set.id) {
+    <div class="card">
+      <div class="card__head">
+        <div class="card__meta">
+          <span class="card__tag" [style.color]="set.tagColor">
+            <span class="card__tag-dot" [style.background]="set.tagColor"></span>{{ set.type }}
+          </span>
+          <span class="card__date">{{ set.date }}</span>
+        </div>
+        <div class="card__name">{{ set.name }}</div>
+      </div>
+      <div class="card__rows">
+        @for (r of set.rows; track $index) {
+          <div class="row">
+            <span class="row__n">{{ r.n }}</span>
+            <span class="row__title">{{ r.title }}</span>
+            <span class="row__key">{{ r.key }}</span>
+          </div>
+        }
+      </div>
+      <div class="card__actions">
+        <button type="button" class="edit-btn" (click)="openSet(set.id)">Edit set</button>
+        <button type="button" class="live-btn" (click)="goLive(set.id)">
+          <span class="live-btn__dot"></span>Go Live
+        </button>
+      </div>
+    </div>
+  }
+</div>

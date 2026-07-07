@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cad-bg: #EFE9DD;
+  --cad-text: #211C17;
+  --cad-muted: #8A8178;
+  --cad-muted-2: #A39A8C;
+  --cad-muted-3: #B0A79A;
+  --cad-accent: #B4552F;
+  --cad-accent-soft: #B4552F1E;
+  --cad-accent-glow: #B4552F4D;
+}
+
+body {
+  background: var(--cad-bg);
+  color: var(--cad-text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+textarea,
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(180, 85, 47, .22);
+}
+
+@keyframes cad-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cad-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: .55;
+  }
+
+  50% {
+    transform: scale(1.55);
+    opacity: 1;
+  }
+}
+
+@keyframes cad-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cad-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.cad-scroll::-webkit-scrollbar-thumb {
+  background: rgba(33, 28, 23, .18);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}

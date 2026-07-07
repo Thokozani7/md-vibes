@@ -1,0 +1,127 @@
+<div class="overlay" (click)="closed.emit()">
+  <div class="panel cad-scroll" (click)="$event.stopPropagation()">
+    <div class="panel__header">
+      <span class="panel__icon">✨</span>
+      <div class="panel__heading">
+        <div class="panel__title">Build a song from lyrics</div>
+        <div class="panel__subtitle">{{ subtitle() }}</div>
+      </div>
+      <button type="button" class="panel__close" (click)="closed.emit()">✕</button>
+    </div>
+
+    <div class="panel__body">
+      @if (step() === 'search') {
+        <div class="search-row">
+          <input
+            class="search-row__input"
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+            placeholder="Search a hymn or song title…"
+          />
+          <button type="button" class="search-row__btn">Search</button>
+        </div>
+
+        <div class="or-divider">— or —</div>
+
+        <div class="meta-row">
+          <input
+            class="meta-row__input"
+            [value]="songTitle()"
+            (input)="songTitle.set($any($event.target).value)"
+            placeholder="Song title (optional — AI can guess)"
+          />
+          <input
+            class="meta-row__input"
+            [value]="songArtist()"
+            (input)="songArtist.set($any($event.target).value)"
+            placeholder="Artist / author (optional)"
+          />
+        </div>
+
+        <div class="section-label">Paste your own lyrics</div>
+        <textarea
+          class="paste-area"
+          rows="5"
+          [value]="paste()"
+          (input)="paste.set($any($event.target).value)"
+          placeholder="Paste lyrics here — we'll detect verses, choruses & bridges…"
+        ></textarea>
+        <button type="button" class="detect-btn" (click)="generateFromPaste()">Detect structure →</button>
+
+        <div class="section-label section-label--suggestions">Suggestions</div>
+        <div class="results">
+          @for (r of results(); track r.title) {
+            <button type="button" class="result" (click)="pick(r.title, r.artist, r.key)">
+              <span class="result__icon">♪</span>
+              <div class="result__text">
+                <div class="result__title">{{ r.title }}</div>
+                <div class="result__meta">{{ r.artist }} · {{ r.meta }}</div>
+              </div>
+              <span class="result__cta">Fetch lyrics →</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (step() === 'gen') {
+        <div class="gen">
+          <div class="gen__spinner"></div>
+          <div class="gen__title">Fetching lyrics…</div>
+          <div class="gen__status">{{ genStatus() }}</div>
+        </div>
+      }
+
+      @if (step() === 'review' && gen(); as g) {
+        <div class="review-banner">
+          <span class="review-banner__check">✓</span>
+          <div class="review-banner__text">
+            Structure detected — <b>{{ g.sections.length }} sections</b>, key <b>{{ g.key }}</b>, tempo <b>{{ g.tempo }} BPM</b>. Review cues & repeats, then save.
+          </div>
+        </div>
+        <div class="review-meta">
+          <input
+            class="review-meta__title"
+            [value]="g.title"
+            (input)="onDraftTitle($any($event.target).value)"
+            placeholder="Song title"
+          />
+          <input
+            class="review-meta__artist"
+            [value]="g.artist"
+            (input)="onDraftArtist($any($event.target).value)"
+            placeholder="Artist / author"
+          />
+        </div>
+        <div class="review-list">
+          @for (p of preview(); track $index) {
+            <div class="review-card" [style.border-left-color]="p.color">
+              <div class="review-card__head">
+                <span class="review-card__type" [style.color]="p.color">{{ p.type }}</span>
+                <span class="review-card__label" [style.color]="p.color">{{ p.label }}</span>
+                <span class="review-card__spacer"></span>
+                @for (c of p.chips; track $index) {
+                  <span class="review-card__chip">{{ c }}</span>
+                }
+              </div>
+              @if (p.meta) {
+                <div class="review-card__meta">{{ p.meta }}</div>
+              }
+              @if (p.note) {
+                <div class="review-card__note">{{ p.note }}</div>
+              }
+              @if (p.instrumental) {
+                <div class="review-card__instrumental">instrumental</div>
+              } @else {
+                <div class="review-card__lyrics">{{ p.lyrics }}</div>
+              }
+            </div>
+          }
+        </div>
+        <div class="review-actions">
+          <button type="button" class="btn-back" (click)="back()">Back</button>
+          <button type="button" class="btn-save" (click)="save()">Save to library & edit →</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>
